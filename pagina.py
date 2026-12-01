@@ -5,7 +5,7 @@ from pathlib import Path
 
 BASE = Path(__file__).parent
 
-st.set_page_config(page_title="Convivencia digital UNAL", page_icon=str(BASE / "U.png"), layout="wide")
+st.set_page_config(page_title="Convivencia digital UNAL", page_icon=str(BASE / "U.png"), layout="wide", initial_sidebar_state="auto")
 
 st.markdown(
     """
@@ -36,7 +36,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-def subir_al_inicio(pagina):
+def subir_al_inicio(pagina): #Esto es la funcion para subir al 0,0 de la pagina
     codigo = f"""
     <!-- {pagina} -->
     <script>
@@ -155,33 +155,33 @@ if st.session_state.pg == "menu":
     st.subheader(":green[**Datos para tener en cuenta:**]", text_alignment="center")
     st.markdown(datostxt)
     st.divider()
-    izq1, cent1, cent2, der1 = st.columns(4, gap=20, vertical_alignment="bottom")
-    izq3, cent3, der3 = st.columns(3, gap=100)
+    izq1, cent1, cent2, der1 = st.columns(4, gap="large")
+    izq3, cent3, der3 = st.columns([1, 1, 1])
     
 
     with izq1:
         st.button("¿Qué es?", icon=":material/question_mark:", type="tertiary",
-                  on_click=ir, args=("Que es",), key="main_que_es")
+                  on_click=ir, args=("Que es",), key="main_que_es", width="stretch")
         st.space()
 
     with cent1:
         st.button("Formas de agresión", icon=":material/front_hand:", type="tertiary",
-                  on_click=ir, args=("Agresion",), key="main_agresion")
+                  on_click=ir, args=("Agresion",), key="main_agresion", width="stretch")
         st.space()
 
     with cent2:
         st.button("Consecuencias", icon=":material/warning:", type="tertiary",
-                  on_click=ir, args=("Consecuencias",), key="main_consecuencias")
+                  on_click=ir, args=("Consecuencias",), key="main_consecuencias", width="stretch")
         st.space()
 
     with der1:
         st.button("Práctica: casos", icon=":material/settings_accessibility:", type="tertiary",
-                  on_click=ir, args=("Casos",), key="main_casos")
+                  on_click=ir, args=("Casos",), key="main_casos", width="stretch")
         st.space()
 
     with cent3:
         st.button(":red[**RUTAS DE ATENCIÓN**]", icon="📞",
-                  on_click=ir, args=("Rutas",), key="main_rutas")
+                  on_click=ir, args=("Rutas",), key="main_rutas", width="stretch")
         st.space()
 
 elif st.session_state.pg == "Que es": #Se inicia la opcion consultar saldo si se detecta que la sesion es Consultar saldo
