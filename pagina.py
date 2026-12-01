@@ -5,7 +5,7 @@ from pathlib import Path
 
 BASE = Path(__file__).parent
 
-st.set_page_config(page_title="Convivencia digital UNAL", page_icon=str(BASE / "U.png"), layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Convivencia digital UNAL", page_icon=str(BASE / "U.png"), layout="wide")
 
 st.markdown(
     """
